@@ -158,26 +158,26 @@
   {
    "firm": "Yes Bank",
    "case": "base",
-   "asset_vol": 0.0275,
-   "leverage": 0.9739,
-   "distance_to_default": 2.29,
-   "default_probability": 0.0109
+   "asset_vol": 0.0516,
+   "leverage": 0.9177,
+   "distance_to_default": 2.36,
+   "default_probability": 0.00924
   },
   {
    "firm": "Yes Bank",
    "case": "equity_vol_x1.5",
-   "asset_vol": 0.0443,
-   "leverage": 0.9754,
-   "distance_to_default": 1.37,
-   "default_probability": 0.0846
+   "asset_vol": 0.0824,
+   "leverage": 0.9198,
+   "distance_to_default": 1.42,
+   "default_probability": 0.0776
   },
   {
    "firm": "Yes Bank",
    "case": "equity_x2",
-   "asset_vol": 0.0517,
-   "leverage": 0.9175,
-   "distance_to_default": 2.36,
-   "default_probability": 0.00924
+   "asset_vol": 0.0922,
+   "leverage": 0.8225,
+   "distance_to_default": 2.47,
+   "default_probability": 0.00668
   }
  ]
 }

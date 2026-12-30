@@ -99,7 +99,7 @@ Firm & Asset volatility & Debt / assets & Distance to default & Default probabil
 Infosys & 21.2\% & 0.03 & 17.12 & 0.00\% \\
 BPCL & 16.0\% & 0.46 & 4.99 & 0.00\% \\
 Tata Motors & 37.7\% & 0.24 & 3.69 & 0.01\% \\
-Yes Bank & 2.8\% & 0.97 & 2.29 & 1.09\% \\
+Yes Bank & 5.2\% & 0.92 & 2.36 & 0.92\% \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -115,14 +115,14 @@ Firm & Base & Equity volatility $\times 1.5$ & Equity value $\times 2$ \\
 \midrule
 BPCL & 0.00003\% & 0.056\% & $<0.00001$\% \\
 Tata Motors & 0.011\% & 1.09\% & 0.0003\% \\
-Yes Bank & 1.09\% & 8.46\% & 0.92\% \\
+Yes Bank & 0.92\% & 7.76\% & 0.67\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 Raising equity volatility by half multiplies the default probability by about 8 for Yes Bank and by almost 100 for Tata Motors. Infosys is left out because its probability is effectively zero in every case. Volatility is measured over the past year, so the model reacts late when conditions change.
 
-The last column also matters for a data problem. The input file gives Yes Bank 12.55 billion shares, while the bank's annual report gives 25.05 billion at 31 March 2021 \cite{yesar}. The input is therefore about half the true count. Correcting it would lower the default probability from 1.09\% to about 0.92\% and leave the ranking unchanged.
+Doubling equity value changes the probability by a smaller factor for all three firms. For Yes Bank it moves the figure only from 0.92\% to 0.67\%, because most of the extra equity is offset by higher estimated asset volatility.
 
 \section{Card fraud}
 \subsection{Data and method}
@@ -148,7 +148,7 @@ XGBoost's advantage lies mainly in raising fewer false alarms: it finds only thr
 \section{Limitations}
 \begin{itemize}
 \item The VaR results cover one index and one window length. A different window could change the ranking.
-\item Merton inputs were entered by hand in 2021 and have not been checked against company filings. At least one, the Yes Bank share count, is wrong.
+\item Most Merton inputs were entered by hand in 2021 and have not been checked against company filings. The Yes Bank share count was found to be about half the true figure and has been corrected from the bank's annual report \cite{yesar}.
 \item Four firms are enough to illustrate the Merton model but not to test how well it predicts default.
 \item The fraud data covers only two days, so it cannot show how performance changes as fraud patterns shift.
 \item The fraud features are anonymised, so the model's reasons cannot be interpreted.

@@ -34,7 +34,7 @@ All four methods get the *number* of bad days right. Only EWMA avoids *clusterin
 | Infosys | 2021-11-10 | 21.2% | 0.03 | 17.12 | 0.00% |
 | BPCL | 2021-11-10 | 16.0% | 0.46 | 4.99 | 0.00% |
 | Tata Motors | 2021-07-15 | 37.7% | 0.24 | 3.69 | 0.01% |
-| Yes Bank | 2021-11-10 | 2.8% | 0.97 | 2.29 | 1.09% |
+| Yes Bank | 2021-11-10 | 5.2% | 0.92 | 2.36 | 0.92% |
 
 Probabilities are one-year and risk-neutral, so they rank firms rather than forecast default rates. Merton also suits banks poorly, because deposits are not ordinary debt.
 
@@ -88,14 +88,14 @@ Download `creditcard.csv` from the [ULB credit card fraud dataset](https://www.k
 
 `Value_at_Risk` uses the code in `finmodels/`. The others are earlier exploratory work, and for Merton and card fraud `finmodels/` supersedes them.
 
-- **Merton:** the notebooks apply one balance sheet to every past date, so older default probabilities are not reliable. Tata Motors prices, NIFTY 50 closes and India VIX history are in `data/`.
+- **Merton:** the notebooks apply one balance sheet to every past date, so older default probabilities are not reliable. They also use an old Yes Bank share count of 12.55 billion, about half the correct figure, and `Merton_model_2` applies that count to Infosys by mistake. Tata Motors prices, NIFTY 50 closes and India VIX history are in `data/`.
 - **Bankruptcy:** the notebook downloads its data (about 20 MB) on first use. The tested version of this work, with SHAP explanations, is in [explainable-ai-credit-risk](https://github.com/sujitdhanuka/explainable-ai-credit-risk).
 - **Card fraud:** the notebooks need `data/creditcard.csv` (see above). The first two also import a local plotting helper, `plot_pca`, that is not included, so those cells will not run. They split transactions at random rather than by time, so their scores are not comparable with the table above.
 - **Loan default:** needs `train_v2.csv` from the [Loan Default Prediction](https://www.kaggle.com/c/loan-default-prediction) competition in `data/`.
 
 ## Limitations
 
-- Balance-sheet inputs in `data/merton_inputs.csv` were entered by hand in 2021 and have not been re-checked against filings. The Yes Bank share count is about half the 25.05 billion in its 2020-21 annual report. Correcting it would lower its default probability from 1.09% to about 0.92%.
+- Balance-sheet inputs in `data/merton_inputs.csv` were entered by hand in 2021 and have not been re-checked against filings. The exception is the Yes Bank share count, corrected to the 25.05 billion in its 2020-21 annual report.
 - Asset volatility comes from one year of equity returns, so it lags sudden changes.
 - Monte Carlo VaR assumes normal returns and therefore tracks the parametric method.
 
