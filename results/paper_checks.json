@@ -86,98 +86,98 @@
   {
    "firm": "Infosys",
    "case": "base",
-   "asset_vol": 0.2121,
-   "leverage": 0.0269,
-   "distance_to_default": 17.12,
-   "default_probability": 5.68e-66
+   "asset_vol": 0.2101,
+   "leverage": 0.0362,
+   "distance_to_default": 15.86,
+   "default_probability": 5.89e-57
   },
   {
    "firm": "Infosys",
    "case": "equity_vol_x1.5",
-   "asset_vol": 0.3181,
-   "leverage": 0.0269,
-   "distance_to_default": 11.32,
-   "default_probability": 5.1e-30
+   "asset_vol": 0.3152,
+   "leverage": 0.0362,
+   "distance_to_default": 10.49,
+   "default_probability": 4.98e-26
   },
   {
    "firm": "Infosys",
    "case": "equity_x2",
-   "asset_vol": 0.2149,
-   "leverage": 0.0136,
-   "distance_to_default": 20.06,
-   "default_probability": 8.91e-90
+   "asset_vol": 0.2139,
+   "leverage": 0.0184,
+   "distance_to_default": 18.74,
+   "default_probability": 1.18e-78
   },
   {
    "firm": "BPCL",
    "case": "base",
-   "asset_vol": 0.16,
-   "leverage": 0.4611,
-   "distance_to_default": 4.99,
-   "default_probability": 3.01e-07
+   "asset_vol": 0.1533,
+   "leverage": 0.485,
+   "distance_to_default": 4.88,
+   "default_probability": 5.21e-07
   },
   {
    "firm": "BPCL",
    "case": "equity_vol_x1.5",
-   "asset_vol": 0.24,
-   "leverage": 0.4612,
-   "distance_to_default": 3.26,
-   "default_probability": 0.000558
+   "asset_vol": 0.2301,
+   "leverage": 0.485,
+   "distance_to_default": 3.19,
+   "default_probability": 0.00071
   },
   {
    "firm": "BPCL",
    "case": "equity_x2",
-   "asset_vol": 0.2057,
-   "leverage": 0.2964,
-   "distance_to_default": 5.99,
-   "default_probability": 1.05e-09
+   "asset_vol": 0.2001,
+   "leverage": 0.3164,
+   "distance_to_default": 5.83,
+   "default_probability": 2.69e-09
   },
   {
    "firm": "Tata Motors",
    "case": "base",
-   "asset_vol": 0.3769,
-   "leverage": 0.2408,
-   "distance_to_default": 3.69,
-   "default_probability": 0.000114
+   "asset_vol": 0.1761,
+   "leverage": 0.6674,
+   "distance_to_default": 2.42,
+   "default_probability": 0.0078
   },
   {
    "firm": "Tata Motors",
    "case": "equity_vol_x1.5",
-   "asset_vol": 0.5668,
-   "leverage": 0.2409,
-   "distance_to_default": 2.29,
-   "default_probability": 0.0109
+   "asset_vol": 0.2761,
+   "leverage": 0.6708,
+   "distance_to_default": 1.44,
+   "default_probability": 0.0746
   },
   {
    "firm": "Tata Motors",
    "case": "equity_x2",
-   "asset_vol": 0.4264,
-   "leverage": 0.1362,
-   "distance_to_default": 4.55,
-   "default_probability": 2.7e-06
+   "asset_vol": 0.2586,
+   "leverage": 0.4918,
+   "distance_to_default": 2.76,
+   "default_probability": 0.0029
   },
   {
    "firm": "Yes Bank",
    "case": "base",
-   "asset_vol": 0.0516,
-   "leverage": 0.9177,
+   "asset_vol": 0.0549,
+   "leverage": 0.9099,
    "distance_to_default": 2.36,
-   "default_probability": 0.00924
+   "default_probability": 0.00902
   },
   {
    "firm": "Yes Bank",
    "case": "equity_vol_x1.5",
-   "asset_vol": 0.0824,
-   "leverage": 0.9198,
-   "distance_to_default": 1.42,
-   "default_probability": 0.0776
+   "asset_vol": 0.0876,
+   "leverage": 0.9121,
+   "distance_to_default": 1.43,
+   "default_probability": 0.0766
   },
   {
    "firm": "Yes Bank",
    "case": "equity_x2",
-   "asset_vol": 0.0922,
-   "leverage": 0.8225,
-   "distance_to_default": 2.47,
-   "default_probability": 0.00668
+   "asset_vol": 0.0975,
+   "leverage": 0.8101,
+   "distance_to_default": 2.49,
+   "default_probability": 0.00638
   }
  ]
 }

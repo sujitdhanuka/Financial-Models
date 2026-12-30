@@ -87,7 +87,7 @@ where
 \begin{equation}
 d_1 = \frac{\ln(V/K) + (r + \sigma_V^2/2)T}{\sigma_V\sqrt{T}}, \qquad d_2 = d_1 - \sigma_V\sqrt{T}.
 \end{equation}
-Asset value $V$ and asset volatility $\sigma_V$ cannot be observed, so the two equations are solved together. The default point is short-term liabilities plus half of long-term liabilities. The horizon is one year and the risk-free rate is 3.699\%. Distance to default is $d_2$, and the risk-neutral default probability is $N(-d_2)$.
+Asset value $V$ and asset volatility $\sigma_V$ cannot be observed, so the two equations are solved together. The default point is short-term liabilities plus half of long-term liabilities. Liabilities are group figures at 31 March 2021, taken from each company's consolidated accounts, because a share price reflects the whole group. The horizon is one year and the risk-free rate is 3.699\%. Distance to default is $d_2$, and the risk-neutral default probability is $N(-d_2)$.
 
 \subsection{Results}
 \begin{table}[ht]\centering
@@ -96,15 +96,15 @@ Asset value $V$ and asset volatility $\sigma_V$ cannot be observed, so the two e
 \toprule
 Firm & Asset volatility & Debt / assets & Distance to default & Default probability \\
 \midrule
-Infosys & 21.2\% & 0.03 & 17.12 & 0.00\% \\
-BPCL & 16.0\% & 0.46 & 4.99 & 0.00\% \\
-Tata Motors & 37.7\% & 0.24 & 3.69 & 0.01\% \\
-Yes Bank & 5.2\% & 0.92 & 2.36 & 0.92\% \\
+Infosys & 21.0\% & 0.04 & 15.86 & 0.00\% \\
+BPCL & 15.3\% & 0.48 & 4.88 & 0.00\% \\
+Tata Motors & 17.6\% & 0.67 & 2.42 & 0.78\% \\
+Yes Bank & 5.5\% & 0.91 & 2.36 & 0.90\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The order is plausible: a software company with little debt is safest, and a bank rebuilt under a rescue plan in 2020 is riskiest. The probabilities themselves deserve less confidence. They are risk-neutral, so they are not forecasts of actual default rates. The model also suits banks poorly, because most of a bank's liabilities are deposits and not ordinary debt.
+The order is plausible: a software company with little debt is safest, and a bank rebuilt under a rescue plan in 2020 is riskiest. Tata Motors comes close to Yes Bank because its group accounts include the debts of Jaguar Land Rover. The probabilities themselves deserve less confidence. They are risk-neutral, so they are not forecasts of actual default rates. The model also suits banks poorly, because most of a bank's liabilities are deposits and not ordinary debt.
 
 \subsection{Sensitivity}
 \begin{table}[ht]\centering
@@ -113,16 +113,19 @@ The order is plausible: a software company with little debt is safest, and a ban
 \toprule
 Firm & Base & Equity volatility $\times 1.5$ & Equity value $\times 2$ \\
 \midrule
-BPCL & 0.00003\% & 0.056\% & $<0.00001$\% \\
-Tata Motors & 0.011\% & 1.09\% & 0.0003\% \\
-Yes Bank & 0.92\% & 7.76\% & 0.67\% \\
+BPCL & 0.00005\% & 0.071\% & $<0.00001$\% \\
+Tata Motors & 0.78\% & 7.46\% & 0.29\% \\
+Yes Bank & 0.90\% & 7.66\% & 0.64\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Raising equity volatility by half multiplies the default probability by about 8 for Yes Bank and by almost 100 for Tata Motors. Infosys is left out because its probability is effectively zero in every case. Volatility is measured over the past year, so the model reacts late when conditions change.
+Raising equity volatility by half multiplies the default probability by about 8 for Yes Bank and 10 for Tata Motors. For BPCL the factor is far larger, but from a tiny base. Infosys is left out because its probability is effectively zero in every case. Volatility is measured over the past year, so the model reacts late when conditions change.
 
-Doubling equity value changes the probability by a smaller factor for all three firms. For Yes Bank it moves the figure only from 0.92\% to 0.67\%, because most of the extra equity is offset by higher estimated asset volatility.
+Doubling equity value changes the probability by a smaller factor for all three firms. For Yes Bank it moves the figure only from 0.90\% to 0.64\%, because most of the extra equity is offset by higher estimated asset volatility.
+
+\subsection{Why the inputs matter}
+An earlier version of this analysis used inputs entered by hand in 2021. Checking them against company filings \cite{yesar,tataar,bpclar,infy} showed errors for all four companies: figures from the wrong year, short-term and long-term debt exchanged, and accounts for the parent company instead of the group. The largest effect was for Tata Motors. Its parent-only accounts gave a default probability of 0.01\%, against 0.78\% with group liabilities. For this firm, the choice of accounts changed the result more than a 50\% rise in equity volatility did.
 
 \section{Card fraud}
 \subsection{Data and method}
@@ -148,28 +151,32 @@ XGBoost's advantage lies mainly in raising fewer false alarms: it finds only thr
 \section{Limitations}
 \begin{itemize}
 \item The VaR results cover one index and one window length. A different window could change the ranking.
-\item Most Merton inputs were entered by hand in 2021 and have not been checked against company filings. The Yes Bank share count was found to be about half the true figure and has been corrected from the bank's annual report \cite{yesar}.
+\item Merton liabilities date from March 2021, while share prices are from July and November 2021. The Infosys figures were taken from search summaries of its filings and not from the documents themselves.
+\item Counting every liability as debt overstates the default point for firms with large trade payables, provisions or deposits.
 \item Four firms are enough to illustrate the Merton model but not to test how well it predicts default.
 \item The fraud data covers only two days, so it cannot show how performance changes as fraud patterns shift.
 \item The fraud features are anonymised, so the model's reasons cannot be interpreted.
 \end{itemize}
 
 \section{Conclusion}
-Each model looks sound on its headline number and weaker under a second test. VaR methods that count violations correctly at 95\% still cluster them, and all fail at 99\%. The Merton model gives a sensible ranking but fragile probabilities. The fraud model is precise, but the evidence rests on 74 cases. Useful next steps are fat-tailed or filtered historical VaR, Merton inputs taken from filings for a larger set of firms, and fraud data covering several months.
+Each model looks sound on its headline number and weaker under a second test. VaR methods that count violations correctly at 95\% still cluster them, and all fail at 99\%. The Merton model gives a sensible ranking but fragile probabilities, and it is only as good as the balance sheet behind it. The fraud model is precise, but the evidence rests on 74 cases. Useful next steps are fat-tailed or filtered historical VaR, a Merton test on a larger set of firms, and fraud data covering several months.
 
 \section*{Data and code}
 Code, results and data: \url{https://github.com/sujitdhanuka/Financial-Models}. NIFTY 50 prices are from Yahoo Finance. The fraud data is available at \url{https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud}. This paper is for education and research and is not investment advice.
 
 \begin{thebibliography}{99}
+\bibitem{bpclar} Bharat Petroleum Corporation Limited (2021). \emph{Annual Report 2020--21} and audited results for the year ended 31 March 2021.
 \bibitem{bharath} Bharath, S. T., \& Shumway, T. (2008). Forecasting default with the Merton distance to default model. \emph{Review of Financial Studies}, 21(3), 1339--1369.
 \bibitem{bs} Black, F., \& Scholes, M. (1973). The pricing of options and corporate liabilities. \emph{Journal of Political Economy}, 81(3), 637--654.
 \bibitem{xgboost} Chen, T., \& Guestrin, C. (2016). XGBoost: A scalable tree boosting system. \emph{Proceedings of the 22nd ACM SIGKDD Conference}, 785--794.
 \bibitem{christoffersen} Christoffersen, P. F. (1998). Evaluating interval forecasts. \emph{International Economic Review}, 39(4), 841--862.
 \bibitem{dalpozzolo} Dal Pozzolo, A., Caelen, O., Johnson, R. A., \& Bontempi, G. (2015). Calibrating probability with undersampling for unbalanced classification. \emph{IEEE Symposium Series on Computational Intelligence}, 159--166.
 \bibitem{davis} Davis, J., \& Goadrich, M. (2006). The relationship between precision-recall and ROC curves. \emph{Proceedings of the 23rd International Conference on Machine Learning}, 233--240.
+\bibitem{infy} Infosys Limited (2021). Forms 6-K and 20-F for the year ended 31 March 2021. U.S. Securities and Exchange Commission.
 \bibitem{riskmetrics} J.P. Morgan/Reuters (1996). \emph{RiskMetrics: Technical Document}, 4th edition.
 \bibitem{kupiec} Kupiec, P. H. (1995). Techniques for verifying the accuracy of risk measurement models. \emph{The Journal of Derivatives}, 3(2), 73--84.
 \bibitem{merton} Merton, R. C. (1974). On the pricing of corporate debt: The risk structure of interest rates. \emph{The Journal of Finance}, 29(2), 449--470.
+\bibitem{tataar} Tata Motors Limited (2021). \emph{76th Integrated Annual Report 2020--21}.
 \bibitem{yesar} Yes Bank Limited (2021). \emph{Annual Report 2020--21}.
 \end{thebibliography}
 \end{document}
