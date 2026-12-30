@@ -6,3 +6,5 @@ __pycache__/
 data/*
 !data/merton_inputs.csv
 !data/.gitkeep
+!data/TATAMOTORS.csv
+!data/VIX_data/

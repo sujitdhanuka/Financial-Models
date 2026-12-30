@@ -65,6 +65,17 @@ Download `creditcard.csv` from the [ULB credit card fraud dataset](https://www.k
 | `finmodels/fraud.py` | Time-ordered split and threshold selection |
 | `Performance optimisation.ipynb` | Separate teaching notebook on Python performance |
 
+## Notebooks
+
+The original exploratory Merton work, kept as a record. `finmodels/merton.py` supersedes it.
+
+| Notebook | Contents |
+|---|---|
+| [Merton_Model](Notebook/Merton_Model.ipynb) | Yes Bank, Infosys, Tata Motors and BPCL over time |
+| [Merton_model_2](Notebook/Merton_model_2.ipynb) | Shorter version with Yes Bank and Tata Motors |
+
+They apply one balance sheet to every past date, so older default probabilities are not reliable. Tata Motors prices and India VIX history are in `data/`.
+
 ## Limitations
 
 - Balance-sheet inputs in `data/merton_inputs.csv` were entered by hand in 2021 and have not been re-checked against filings.
