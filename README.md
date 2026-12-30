@@ -25,7 +25,9 @@ One-day 95% VaR over 4,235 days, each estimated from the previous 250 days only.
 
 All four methods get the *number* of bad days right. Only EWMA avoids *clustering* them: the others adapt too slowly when volatility jumps, so their losses arrive back to back.
 
-**At 99%, every method fails.** Losses exceed VaR on 1.4% to 1.8% of days instead of 1% ([checks](results/paper_checks.json)).
+**At 99%, all four methods fail.** Losses exceed VaR on 1.4% to 1.8% of days instead of 1% ([checks](results/paper_checks.json)).
+
+**GARCH with fat tails narrows that gap but does not close it.** From 2011 to 2025, losses exceed its 99% VaR on 1.3% of days, the closest of any method tested. It passes the Kupiec test narrowly (p = 0.07), and fails with some other window lengths ([notebook](Notebook/GARCH_Value_at_Risk.ipynb)).
 
 ### Merton default risk
 
@@ -72,6 +74,7 @@ Download `creditcard.csv` from the [ULB credit card fraud dataset](https://www.k
 |---|---|
 | `finmodels/merton.py` | Joint solve for asset value and volatility |
 | `finmodels/var.py` | Four VaR methods, Kupiec and Christoffersen tests |
+| `finmodels/garch.py` | GARCH(1,1) with normal or Student-t shocks, and rolling VaR |
 | `finmodels/fraud.py` | Time-ordered split and threshold selection |
 | `Performance optimisation.ipynb` | Separate teaching notebook on Python performance |
 
@@ -82,13 +85,14 @@ Download `creditcard.csv` from the [ULB credit card fraud dataset](https://www.k
 | Merton model | [Merton_Model](Notebook/Merton_Model.ipynb) | Yes Bank, Infosys, Tata Motors and BPCL over time |
 | | [Merton_model_2](Notebook/Merton_model_2.ipynb) | Shorter version with Yes Bank and Tata Motors |
 | Value at Risk | [Value_at_Risk](Notebook/Value_at_Risk.ipynb) | Four VaR methods on the NIFTY 50, backtested at 95% and 99% |
+| | [GARCH_Value_at_Risk](Notebook/GARCH_Value_at_Risk.ipynb) | Volatility clustering, fat tails and a backtest against the simpler methods. Outline follows an [RPubs article](https://rpubs.com/ionaskel/VaR_Garch_market_risk) by ionaskel |
 | Bankruptcy | [Bankruptcy](Notebook/Bankruptcy.ipynb) | Altman Z-score and XGBoost on Polish companies |
 | Card fraud | [credit-card-fraud-detection](Notebook/Credit%20Card%20Fraud/credit-card-fraud-detection.ipynb) | Exploration, outlier detection, random forest and XGBoost. Draws on public Kaggle tutorials |
 | | [undersampling_random_forest](Notebook/Credit%20Card%20Fraud/undersampling_random_forest.ipynb) | Random forest on an undersampled training set |
 | | [imbalanced_data_tensorflow_tutorial](Notebook/Credit%20Card%20Fraud/imbalanced_data_tensorflow_tutorial.ipynb) | **Not original work:** study copy of the [TensorFlow tutorial](https://www.tensorflow.org/tutorials/structured_data/imbalanced_data), © 2019 The TensorFlow Authors, Apache 2.0 |
 | Loan default | [Loan_default](Notebook/Loan_default.ipynb) | Predicts loan loss with a decision tree. No saved results |
 
-`Value_at_Risk` uses the code in `finmodels/`. The others are earlier exploratory work, and for Merton and card fraud `finmodels/` supersedes them.
+`Value_at_Risk` and `GARCH_Value_at_Risk` use the code in `finmodels/`. The others are earlier exploratory work, and for Merton and card fraud `finmodels/` supersedes them.
 
 - **Merton:** the notebooks apply one balance sheet to every past date, so older default probabilities are not reliable. They also use the original 2021 inputs, which had errors for all four firms and are now corrected in `data/merton_inputs.csv`. `Merton_model_2` also applies the Yes Bank share count to Infosys by mistake. Tata Motors prices, NIFTY 50 closes and India VIX history are in `data/`.
 - **Bankruptcy:** the notebook downloads its data (about 20 MB) on first use. The tested version of this work, with SHAP explanations, is in [explainable-ai-credit-risk](https://github.com/sujitdhanuka/explainable-ai-credit-risk).
