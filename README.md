@@ -6,6 +6,10 @@ Three risk models in tested Python: **Merton/KMV default risk**, **Value at Risk
 
 ![VaR backtest](results/var_backtest.png)
 
+## Paper
+
+[Testing Three Financial Risk Models](paper/paper.pdf) covers the methods, results and limitations ([LaTeX source](paper/paper.tex)).
+
 ## Results
 
 ### Value at Risk: NIFTY 50, 2008 to 2025
@@ -20,6 +24,8 @@ One-day 95% VaR over 4,235 days, each estimated from the previous 250 days only.
 | Monte Carlo | 206 | 4.9% | 0.68 | 0.001 |
 
 All four methods get the *number* of bad days right. Only EWMA avoids *clustering* them: the others adapt too slowly when volatility jumps, so their losses arrive back to back.
+
+**At 99%, every method fails.** Losses exceed VaR on 1.4% to 1.8% of days instead of 1% ([checks](results/paper_checks.json)).
 
 ### Merton default risk
 
@@ -55,6 +61,8 @@ python scripts/run_fraud.py               # needs data/creditcard.csv
 ```
 
 Download `creditcard.csv` from the [ULB credit card fraud dataset](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) and place it in `data/`.
+
+`python scripts/paper_checks.py` reproduces the extra checks in the paper.
 
 ## Layout
 
@@ -94,7 +102,7 @@ They need `data/creditcard.csv` (see above). The first two also import a local p
 
 ## Limitations
 
-- Balance-sheet inputs in `data/merton_inputs.csv` were entered by hand in 2021 and have not been re-checked against filings.
+- Balance-sheet inputs in `data/merton_inputs.csv` were entered by hand in 2021 and have not been re-checked against filings. The Yes Bank share count is about half the 25.05 billion in its 2020-21 annual report. Correcting it would lower its default probability from 1.09% to about 0.92%.
 - Asset volatility comes from one year of equity returns, so it lags sudden changes.
 - Monte Carlo VaR assumes normal returns and therefore tracks the parametric method.
 

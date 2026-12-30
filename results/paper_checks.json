@@ -1,0 +1,183 @@
+{
+ "returns": 4485,
+ "var": [
+  {
+   "alpha": 0.05,
+   "method": "historical",
+   "days": 4235,
+   "violations": 212,
+   "rate": 0.0501,
+   "rate_after_violation": 0.0896,
+   "kupiec_p": 0.9859,
+   "independence_p": 0.01368
+  },
+  {
+   "alpha": 0.05,
+   "method": "parametric",
+   "days": 4235,
+   "violations": 200,
+   "rate": 0.0472,
+   "rate_after_violation": 0.1,
+   "kupiec_p": 0.4032,
+   "independence_p": 0.001471
+  },
+  {
+   "alpha": 0.05,
+   "method": "ewma",
+   "days": 4235,
+   "violations": 226,
+   "rate": 0.0534,
+   "rate_after_violation": 0.0619,
+   "kupiec_p": 0.3201,
+   "independence_p": 0.5647
+  },
+  {
+   "alpha": 0.05,
+   "method": "monte_carlo",
+   "days": 4235,
+   "violations": 206,
+   "rate": 0.0486,
+   "rate_after_violation": 0.1068,
+   "kupiec_p": 0.6839,
+   "independence_p": 0.0004856
+  },
+  {
+   "alpha": 0.01,
+   "method": "historical",
+   "days": 4235,
+   "violations": 61,
+   "rate": 0.0144,
+   "rate_after_violation": 0.0492,
+   "kupiec_p": 0.00689,
+   "independence_p": 0.07026
+  },
+  {
+   "alpha": 0.01,
+   "method": "parametric",
+   "days": 4235,
+   "violations": 70,
+   "rate": 0.0165,
+   "rate_after_violation": 0.0571,
+   "kupiec_p": 9.485e-05,
+   "independence_p": 0.03437
+  },
+  {
+   "alpha": 0.01,
+   "method": "ewma",
+   "days": 4235,
+   "violations": 77,
+   "rate": 0.0182,
+   "rate_after_violation": 0.026,
+   "kupiec_p": 1.575e-06,
+   "independence_p": 0.6271
+  },
+  {
+   "alpha": 0.01,
+   "method": "monte_carlo",
+   "days": 4235,
+   "violations": 62,
+   "rate": 0.0146,
+   "rate_after_violation": 0.0484,
+   "kupiec_p": 0.004533,
+   "independence_p": 0.07671
+  }
+ ],
+ "merton": [
+  {
+   "firm": "Infosys",
+   "case": "base",
+   "asset_vol": 0.2121,
+   "leverage": 0.0269,
+   "distance_to_default": 17.12,
+   "default_probability": 5.68e-66
+  },
+  {
+   "firm": "Infosys",
+   "case": "equity_vol_x1.5",
+   "asset_vol": 0.3181,
+   "leverage": 0.0269,
+   "distance_to_default": 11.32,
+   "default_probability": 5.1e-30
+  },
+  {
+   "firm": "Infosys",
+   "case": "equity_x2",
+   "asset_vol": 0.2149,
+   "leverage": 0.0136,
+   "distance_to_default": 20.06,
+   "default_probability": 8.91e-90
+  },
+  {
+   "firm": "BPCL",
+   "case": "base",
+   "asset_vol": 0.16,
+   "leverage": 0.4611,
+   "distance_to_default": 4.99,
+   "default_probability": 3.01e-07
+  },
+  {
+   "firm": "BPCL",
+   "case": "equity_vol_x1.5",
+   "asset_vol": 0.24,
+   "leverage": 0.4612,
+   "distance_to_default": 3.26,
+   "default_probability": 0.000558
+  },
+  {
+   "firm": "BPCL",
+   "case": "equity_x2",
+   "asset_vol": 0.2057,
+   "leverage": 0.2964,
+   "distance_to_default": 5.99,
+   "default_probability": 1.05e-09
+  },
+  {
+   "firm": "Tata Motors",
+   "case": "base",
+   "asset_vol": 0.3769,
+   "leverage": 0.2408,
+   "distance_to_default": 3.69,
+   "default_probability": 0.000114
+  },
+  {
+   "firm": "Tata Motors",
+   "case": "equity_vol_x1.5",
+   "asset_vol": 0.5668,
+   "leverage": 0.2409,
+   "distance_to_default": 2.29,
+   "default_probability": 0.0109
+  },
+  {
+   "firm": "Tata Motors",
+   "case": "equity_x2",
+   "asset_vol": 0.4264,
+   "leverage": 0.1362,
+   "distance_to_default": 4.55,
+   "default_probability": 2.7e-06
+  },
+  {
+   "firm": "Yes Bank",
+   "case": "base",
+   "asset_vol": 0.0275,
+   "leverage": 0.9739,
+   "distance_to_default": 2.29,
+   "default_probability": 0.0109
+  },
+  {
+   "firm": "Yes Bank",
+   "case": "equity_vol_x1.5",
+   "asset_vol": 0.0443,
+   "leverage": 0.9754,
+   "distance_to_default": 1.37,
+   "default_probability": 0.0846
+  },
+  {
+   "firm": "Yes Bank",
+   "case": "equity_x2",
+   "asset_vol": 0.0517,
+   "leverage": 0.9175,
+   "distance_to_default": 2.36,
+   "default_probability": 0.00924
+  }
+ ]
+}

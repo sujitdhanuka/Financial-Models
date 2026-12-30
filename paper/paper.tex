@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx,amsmath,booktabs,caption,xurl}
+\usepackage[hidelinks]{hyperref}
+
+\title{Testing Three Financial Risk Models:\\ Default Risk, Value at Risk and Card Fraud}
+\author{Sujit Dhanuka}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper builds three common risk models and tests how far each can be trusted. Four Value at Risk (VaR) methods are backtested on 4,235 trading days of the NIFTY 50. At the 95\% level all four give the right number of violations, but only the exponentially weighted method avoids clustering them. At the 99\% level all four underestimate risk. The Merton model is solved for four Indian companies and ranks them plausibly, but its default probabilities rise by a factor of about eight or more when equity volatility is raised by half. For card fraud, models are trained on earlier transactions and tested on later ones. XGBoost finds 53 of 74 frauds with three false alarms, while logistic regression finds 50 with 18. In each case the headline number hides a weakness that a further test reveals.
+\end{abstract}
+
+\section{Introduction}
+Banks use models to answer three everyday questions: how much could we lose tomorrow, how likely is a borrower to default, and is this transaction genuine? A model can look good on one summary number and still fail when it matters. This paper applies a standard model to each question, then looks for the point where it breaks down.
+
+\section{Related work}
+Black and Scholes \cite{bs} noted that the equity of an indebted firm resembles a call option on its assets. Merton \cite{merton} developed this into a model of corporate debt, which later became the basis of the distance to default used in practice. Bharath and Shumway \cite{bharath} found that its functional form is useful for forecasting default, but that its probability is not a sufficient statistic for default.
+
+RiskMetrics \cite{riskmetrics} made exponentially weighted volatility a standard input to VaR. Kupiec \cite{kupiec} proposed a test of whether violations occur at the promised rate, and Christoffersen \cite{christoffersen} a test of whether they are independent of each other.
+
+The card-fraud data was published with the work of Dal Pozzolo and co-authors \cite{dalpozzolo} on unbalanced classification. Davis and Goadrich \cite{davis} explain why precision-recall curves are more informative than ROC curves when one class is rare. XGBoost \cite{xgboost} is an efficient implementation of boosted trees.
+
+\section{Value at Risk}
+\subsection{Method}
+One-day VaR is the loss that should be exceeded on only a small share of days: 5\% of days for 95\% VaR. Daily log returns come from NIFTY 50 closing prices between September 2007 and December 2025. The VaR for each day uses only the 250 trading days before it. Four methods are compared:
+\begin{itemize}
+\item \textbf{Historical:} the empirical quantile of the window.
+\item \textbf{Parametric:} a normal distribution with the window's mean and standard deviation.
+\item \textbf{EWMA:} a normal distribution with zero mean and exponentially weighted variance, with decay 0.94.
+\item \textbf{Monte Carlo:} the quantile of 2,000 draws from the same normal distribution as the parametric method.
+\end{itemize}
+A violation is a day whose loss is larger than its VaR. The Kupiec test asks whether the number of violations is right. The Christoffersen test asks whether a violation today makes one tomorrow more likely. For both, a p-value below 0.05 is evidence against the model.
+
+\subsection{Results at 95\%}
+\begin{table}[ht]\centering
+\caption{95\% VaR over 4,235 days (target rate 5\%)}\label{tab:var95}
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Violations & Rate & Rate after a violation & Kupiec p & Independence p \\
+\midrule
+Historical & 212 & 5.0\% & 9.0\% & 0.986 & 0.014 \\
+Parametric & 200 & 4.7\% & 10.0\% & 0.403 & 0.001 \\
+EWMA & 226 & 5.3\% & 6.2\% & 0.320 & 0.565 \\
+Monte Carlo & 206 & 4.9\% & 10.7\% & 0.684 & $<0.001$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All four methods pass the Kupiec test. Three of them fail the independence test: after a violation, the chance of another the next day is about double the target. EWMA gives recent days more weight, so it adapts faster when markets become volatile (Figure~\ref{fig:var}). The historical method has the most accurate count of all, yet its losses still arrive in clusters.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{../results/var_backtest.png}
+\caption{NIFTY 50 daily returns with historical and EWMA 95\% VaR.}\label{fig:var}
+\end{figure}
+
+\subsection{Results at 99\%}
+\begin{table}[ht]\centering
+\caption{99\% VaR over 4,235 days (target rate 1\%, or about 42 violations)}\label{tab:var99}
+\begin{tabular}{lrrrr}
+\toprule
+Method & Violations & Rate & Kupiec p & Independence p \\
+\midrule
+Historical & 61 & 1.4\% & 0.007 & 0.070 \\
+Parametric & 70 & 1.7\% & $<0.001$ & 0.034 \\
+EWMA & 77 & 1.8\% & $<0.001$ & 0.627 \\
+Monte Carlo & 62 & 1.5\% & 0.005 & 0.077 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every method fails the Kupiec test at 99\%. Three of them assume normal returns, which understate extreme moves. The historical method makes no such assumption, but a 99\% quantile from 250 days rests on only two or three observations. EWMA is the best method for clustering and the worst for the size of extreme losses, so no single method wins on both.
+
+\section{Merton default risk}
+\subsection{Method}
+Equity is treated as a call option on the firm's assets, with the default point $K$ as the strike price:
+\begin{align}
+E &= V N(d_1) - K e^{-rT} N(d_2) \\
+\sigma_E E &= N(d_1)\,\sigma_V V
+\end{align}
+where
+\begin{equation}
+d_1 = \frac{\ln(V/K) + (r + \sigma_V^2/2)T}{\sigma_V\sqrt{T}}, \qquad d_2 = d_1 - \sigma_V\sqrt{T}.
+\end{equation}
+Asset value $V$ and asset volatility $\sigma_V$ cannot be observed, so the two equations are solved together. The default point is short-term liabilities plus half of long-term liabilities. The horizon is one year and the risk-free rate is 3.699\%. Distance to default is $d_2$, and the risk-neutral default probability is $N(-d_2)$.
+
+\subsection{Results}
+\begin{table}[ht]\centering
+\caption{Merton results. Tata Motors is as of 15 July 2021, the others 10 November 2021}\label{tab:merton}
+\begin{tabular}{lrrrr}
+\toprule
+Firm & Asset volatility & Debt / assets & Distance to default & Default probability \\
+\midrule
+Infosys & 21.2\% & 0.03 & 17.12 & 0.00\% \\
+BPCL & 16.0\% & 0.46 & 4.99 & 0.00\% \\
+Tata Motors & 37.7\% & 0.24 & 3.69 & 0.01\% \\
+Yes Bank & 2.8\% & 0.97 & 2.29 & 1.09\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The order is plausible: a software company with little debt is safest, and a bank rebuilt under a rescue plan in 2020 is riskiest. The probabilities themselves deserve less confidence. They are risk-neutral, so they are not forecasts of actual default rates. The model also suits banks poorly, because most of a bank's liabilities are deposits and not ordinary debt.
+
+\subsection{Sensitivity}
+\begin{table}[ht]\centering
+\caption{Default probability when one input changes}\label{tab:sens}
+\begin{tabular}{lrrr}
+\toprule
+Firm & Base & Equity volatility $\times 1.5$ & Equity value $\times 2$ \\
+\midrule
+BPCL & 0.00003\% & 0.056\% & $<0.00001$\% \\
+Tata Motors & 0.011\% & 1.09\% & 0.0003\% \\
+Yes Bank & 1.09\% & 8.46\% & 0.92\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Raising equity volatility by half multiplies the default probability by about 8 for Yes Bank and by almost 100 for Tata Motors. Infosys is left out because its probability is effectively zero in every case. Volatility is measured over the past year, so the model reacts late when conditions change.
+
+The last column also matters for a data problem. The input file gives Yes Bank 12.55 billion shares, while the bank's annual report gives 25.05 billion at 31 March 2021 \cite{yesar}. The input is therefore about half the true count. Correcting it would lower the default probability from 1.09\% to about 0.92\% and leave the ranking unchanged.
+
+\section{Card fraud}
+\subsection{Data and method}
+The data holds 284,807 card transactions made by European cardholders over two days in September 2013, of which 492 are fraudulent. Most features are principal components, released in that form to protect privacy. Removing repeated rows leaves 283,726 transactions and 473 frauds.
+
+Transactions are sorted by time. The first 60\% train the model, the next 20\% set the decision threshold, and the last 20\% test it. A random split would let a model learn from transactions that happened after the ones it is tested on. The threshold is the one with the best F1 score on the middle period.
+
+\subsection{Results}
+\begin{table}[ht]\centering
+\caption{Results on the last 20\% of transactions (56,746 transactions, 74 frauds)}\label{tab:fraud}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & PR-AUC & Precision & Recall & Frauds found & False alarms \\
+\midrule
+Logistic regression & 0.696 & 0.74 & 0.68 & 50 & 18 \\
+XGBoost & 0.798 & 0.95 & 0.72 & 53 & 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+XGBoost's advantage lies mainly in raising fewer false alarms: it finds only three more frauds. Accuracy would be a misleading measure here, because a model that flags nothing would still be right on 99.9\% of transactions. With 74 frauds in the test period, the recall estimate is also uncertain: a 95\% Wilson interval for XGBoost runs from about 0.60 to 0.81.
+
+\section{Limitations}
+\begin{itemize}
+\item The VaR results cover one index and one window length. A different window could change the ranking.
+\item Merton inputs were entered by hand in 2021 and have not been checked against company filings. At least one, the Yes Bank share count, is wrong.
+\item Four firms are enough to illustrate the Merton model but not to test how well it predicts default.
+\item The fraud data covers only two days, so it cannot show how performance changes as fraud patterns shift.
+\item The fraud features are anonymised, so the model's reasons cannot be interpreted.
+\end{itemize}
+
+\section{Conclusion}
+Each model looks sound on its headline number and weaker under a second test. VaR methods that count violations correctly at 95\% still cluster them, and all fail at 99\%. The Merton model gives a sensible ranking but fragile probabilities. The fraud model is precise, but the evidence rests on 74 cases. Useful next steps are fat-tailed or filtered historical VaR, Merton inputs taken from filings for a larger set of firms, and fraud data covering several months.
+
+\section*{Data and code}
+Code, results and data: \url{https://github.com/sujitdhanuka/Financial-Models}. NIFTY 50 prices are from Yahoo Finance. The fraud data is available at \url{https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud}. This paper is for education and research and is not investment advice.
+
+\begin{thebibliography}{99}
+\bibitem{bharath} Bharath, S. T., \& Shumway, T. (2008). Forecasting default with the Merton distance to default model. \emph{Review of Financial Studies}, 21(3), 1339--1369.
+\bibitem{bs} Black, F., \& Scholes, M. (1973). The pricing of options and corporate liabilities. \emph{Journal of Political Economy}, 81(3), 637--654.
+\bibitem{xgboost} Chen, T., \& Guestrin, C. (2016). XGBoost: A scalable tree boosting system. \emph{Proceedings of the 22nd ACM SIGKDD Conference}, 785--794.
+\bibitem{christoffersen} Christoffersen, P. F. (1998). Evaluating interval forecasts. \emph{International Economic Review}, 39(4), 841--862.
+\bibitem{dalpozzolo} Dal Pozzolo, A., Caelen, O., Johnson, R. A., \& Bontempi, G. (2015). Calibrating probability with undersampling for unbalanced classification. \emph{IEEE Symposium Series on Computational Intelligence}, 159--166.
+\bibitem{davis} Davis, J., \& Goadrich, M. (2006). The relationship between precision-recall and ROC curves. \emph{Proceedings of the 23rd International Conference on Machine Learning}, 233--240.
+\bibitem{riskmetrics} J.P. Morgan/Reuters (1996). \emph{RiskMetrics: Technical Document}, 4th edition.
+\bibitem{kupiec} Kupiec, P. H. (1995). Techniques for verifying the accuracy of risk measurement models. \emph{The Journal of Derivatives}, 3(2), 73--84.
+\bibitem{merton} Merton, R. C. (1974). On the pricing of corporate debt: The risk structure of interest rates. \emph{The Journal of Finance}, 29(2), 449--470.
+\bibitem{yesar} Yes Bank Limited (2021). \emph{Annual Report 2020--21}.
+\end{thebibliography}
+\end{document}
