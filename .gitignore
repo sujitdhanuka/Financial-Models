@@ -8,3 +8,4 @@ data/*
 !data/.gitkeep
 !data/TATAMOTORS.csv
 !data/VIX_data/
+!data/nifty50.csv

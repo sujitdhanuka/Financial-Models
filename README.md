@@ -50,7 +50,7 @@ pip install -r requirements.txt
 pytest
 export PYTHONPATH=.
 python scripts/run_merton.py
-python scripts/run_var.py                 # downloads NIFTY 50 prices
+python scripts/run_var.py --csv data/nifty50.csv   # omit --csv to download fresh prices
 python scripts/run_fraud.py               # needs data/creditcard.csv
 ```
 
@@ -74,7 +74,7 @@ The original exploratory Merton work, kept as a record. `finmodels/merton.py` su
 | [Merton_Model](Notebook/Merton_Model.ipynb) | Yes Bank, Infosys, Tata Motors and BPCL over time |
 | [Merton_model_2](Notebook/Merton_model_2.ipynb) | Shorter version with Yes Bank and Tata Motors |
 
-They apply one balance sheet to every past date, so older default probabilities are not reliable. Tata Motors prices and India VIX history are in `data/`.
+They apply one balance sheet to every past date, so older default probabilities are not reliable. Tata Motors prices, NIFTY 50 closes and India VIX history are in `data/`.
 
 ### Card fraud
 
@@ -87,6 +87,10 @@ Early experiments in [Notebook/Credit Card Fraud](Notebook/Credit%20Card%20Fraud
 | [imbalanced_data_tensorflow_tutorial](Notebook/Credit%20Card%20Fraud/imbalanced_data_tensorflow_tutorial.ipynb) | **Not original work:** study copy of the [TensorFlow tutorial](https://www.tensorflow.org/tutorials/structured_data/imbalanced_data), © 2019 The TensorFlow Authors, Apache 2.0 |
 
 They need `data/creditcard.csv` (see above). The first two also import a local plotting helper, `plot_pca`, that is not included, so those cells will not run. They split transactions at random rather than by time, so their scores are not comparable with the table above.
+
+### Loan default
+
+[Loan_default](Notebook/Loan_default.ipynb) predicts loan loss with a decision tree. It needs `train_v2.csv` from the [Loan Default Prediction](https://www.kaggle.com/c/loan-default-prediction) competition in `data/`. The file is not included, so the notebook has no saved results.
 
 ## Limitations
 
