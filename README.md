@@ -76,6 +76,18 @@ The original exploratory Merton work, kept as a record. `finmodels/merton.py` su
 
 They apply one balance sheet to every past date, so older default probabilities are not reliable. Tata Motors prices and India VIX history are in `data/`.
 
+### Card fraud
+
+Early experiments in [Notebook/Credit Card Fraud](Notebook/Credit%20Card%20Fraud). `finmodels/fraud.py` supersedes them.
+
+| Notebook | Contents |
+|---|---|
+| [credit-card-fraud-detection](Notebook/Credit%20Card%20Fraud/credit-card-fraud-detection.ipynb) | Exploration, outlier detection, random forest and XGBoost. Draws on public Kaggle tutorials |
+| [undersampling_random_forest](Notebook/Credit%20Card%20Fraud/undersampling_random_forest.ipynb) | Random forest on an undersampled training set |
+| [imbalanced_data_tensorflow_tutorial](Notebook/Credit%20Card%20Fraud/imbalanced_data_tensorflow_tutorial.ipynb) | **Not original work:** study copy of the [TensorFlow tutorial](https://www.tensorflow.org/tutorials/structured_data/imbalanced_data), © 2019 The TensorFlow Authors, Apache 2.0 |
+
+They need `data/creditcard.csv` (see above). The first two also import a local plotting helper, `plot_pca`, that is not included, so those cells will not run. They split transactions at random rather than by time, so their scores are not comparable with the table above.
+
 ## Limitations
 
 - Balance-sheet inputs in `data/merton_inputs.csv` were entered by hand in 2021 and have not been re-checked against filings.
