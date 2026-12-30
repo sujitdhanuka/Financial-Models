@@ -75,30 +75,23 @@ Download `creditcard.csv` from the [ULB credit card fraud dataset](https://www.k
 
 ## Notebooks
 
-The original exploratory Merton work, kept as a record. `finmodels/merton.py` supersedes it.
+| Topic | Notebook | Contents |
+|---|---|---|
+| Merton model | [Merton_Model](Notebook/Merton_Model.ipynb) | Yes Bank, Infosys, Tata Motors and BPCL over time |
+| | [Merton_model_2](Notebook/Merton_model_2.ipynb) | Shorter version with Yes Bank and Tata Motors |
+| Value at Risk | [Value_at_Risk](Notebook/Value_at_Risk.ipynb) | Four VaR methods on the NIFTY 50, backtested at 95% and 99% |
+| Bankruptcy | [Bankruptcy](Notebook/Bankruptcy.ipynb) | Altman Z-score and XGBoost on Polish companies |
+| Card fraud | [credit-card-fraud-detection](Notebook/Credit%20Card%20Fraud/credit-card-fraud-detection.ipynb) | Exploration, outlier detection, random forest and XGBoost. Draws on public Kaggle tutorials |
+| | [undersampling_random_forest](Notebook/Credit%20Card%20Fraud/undersampling_random_forest.ipynb) | Random forest on an undersampled training set |
+| | [imbalanced_data_tensorflow_tutorial](Notebook/Credit%20Card%20Fraud/imbalanced_data_tensorflow_tutorial.ipynb) | **Not original work:** study copy of the [TensorFlow tutorial](https://www.tensorflow.org/tutorials/structured_data/imbalanced_data), © 2019 The TensorFlow Authors, Apache 2.0 |
+| Loan default | [Loan_default](Notebook/Loan_default.ipynb) | Predicts loan loss with a decision tree. No saved results |
 
-| Notebook | Contents |
-|---|---|
-| [Merton_Model](Notebook/Merton_Model.ipynb) | Yes Bank, Infosys, Tata Motors and BPCL over time |
-| [Merton_model_2](Notebook/Merton_model_2.ipynb) | Shorter version with Yes Bank and Tata Motors |
+`Value_at_Risk` uses the code in `finmodels/`. The others are earlier exploratory work, and for Merton and card fraud `finmodels/` supersedes them.
 
-They apply one balance sheet to every past date, so older default probabilities are not reliable. Tata Motors prices, NIFTY 50 closes and India VIX history are in `data/`.
-
-### Card fraud
-
-Early experiments in [Notebook/Credit Card Fraud](Notebook/Credit%20Card%20Fraud). `finmodels/fraud.py` supersedes them.
-
-| Notebook | Contents |
-|---|---|
-| [credit-card-fraud-detection](Notebook/Credit%20Card%20Fraud/credit-card-fraud-detection.ipynb) | Exploration, outlier detection, random forest and XGBoost. Draws on public Kaggle tutorials |
-| [undersampling_random_forest](Notebook/Credit%20Card%20Fraud/undersampling_random_forest.ipynb) | Random forest on an undersampled training set |
-| [imbalanced_data_tensorflow_tutorial](Notebook/Credit%20Card%20Fraud/imbalanced_data_tensorflow_tutorial.ipynb) | **Not original work:** study copy of the [TensorFlow tutorial](https://www.tensorflow.org/tutorials/structured_data/imbalanced_data), © 2019 The TensorFlow Authors, Apache 2.0 |
-
-They need `data/creditcard.csv` (see above). The first two also import a local plotting helper, `plot_pca`, that is not included, so those cells will not run. They split transactions at random rather than by time, so their scores are not comparable with the table above.
-
-### Loan default
-
-[Loan_default](Notebook/Loan_default.ipynb) predicts loan loss with a decision tree. It needs `train_v2.csv` from the [Loan Default Prediction](https://www.kaggle.com/c/loan-default-prediction) competition in `data/`. The file is not included, so the notebook has no saved results.
+- **Merton:** the notebooks apply one balance sheet to every past date, so older default probabilities are not reliable. Tata Motors prices, NIFTY 50 closes and India VIX history are in `data/`.
+- **Bankruptcy:** the notebook downloads its data (about 20 MB) on first use. The tested version of this work, with SHAP explanations, is in [explainable-ai-credit-risk](https://github.com/sujitdhanuka/explainable-ai-credit-risk).
+- **Card fraud:** the notebooks need `data/creditcard.csv` (see above). The first two also import a local plotting helper, `plot_pca`, that is not included, so those cells will not run. They split transactions at random rather than by time, so their scores are not comparable with the table above.
+- **Loan default:** needs `train_v2.csv` from the [Loan Default Prediction](https://www.kaggle.com/c/loan-default-prediction) competition in `data/`.
 
 ## Limitations
 
