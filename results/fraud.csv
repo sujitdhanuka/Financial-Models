@@ -1,0 +1,3 @@
+model,pr_auc,threshold,precision,recall,test_frauds,test_rows
+logistic,0.696,0.1406,0.7353,0.6757,74,56746
+xgboost,0.7978,0.6394,0.9464,0.7162,74,56746
