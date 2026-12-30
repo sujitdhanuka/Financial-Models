@@ -1,62 +1,78 @@
 # Financial Models
 
-## Description
-Welcome to the Financial Models repository. This repository contains a collection of financial models for various risk assessment and predictive analytics tasks, including:
+[![tests](https://github.com/sujitdhanuka/Financial-Models/actions/workflows/tests.yml/badge.svg)](https://github.com/sujitdhanuka/Financial-Models/actions/workflows/tests.yml)
 
-- Bankruptcy Prediction
-- Credit Default Prediction
-- Merton Models
-- Value at Risk (VaR)
-- Credit Card Fraud Detection
-- And more...
+Three risk models in tested Python: **Merton/KMV default risk**, **Value at Risk with backtesting**, and **card-fraud detection**.
 
-## Table of Contents
-1. [Introduction](#introduction)
-2. [Models](#models)
-    - [Bankruptcy Prediction](#bankruptcy-prediction)
-    - [Credit Default Prediction](#credit-default-prediction)
-    - [Merton Models](#merton-models)
-    - [Value at Risk (VaR)](#value-at-risk-var)
-    - [Credit Card Fraud Detection](#credit-card-fraud-detection)
-3. [Installation](#installation)
-4. [Usage](#usage)
-5. [Contributing](#contributing)
-6. [License](#license)
+![VaR backtest](results/var_backtest.png)
 
-## Introduction
-This repository aims to provide financial analysts, data scientists, and researchers with robust and scalable financial models. Each model includes detailed documentation, code, and example datasets to facilitate learning and implementation.
+## Results
 
-## Models
+### Value at Risk: NIFTY 50, 2008 to 2025
 
-### Bankruptcy Prediction
-- **Description**: Predict the likelihood of bankruptcy for companies using machine learning models.
-- **Algorithms**: Logistic Regression, Random Forest, Gradient Boosting
-- **Datasets**: Polish Bankruptcy Data, Altman's Z-Score Data
+One-day 95% VaR over 4,235 days, each estimated from the previous 250 days only.
 
-### Credit Default Prediction
-- **Description**: Assess the risk of credit default by analyzing historical credit data.
-- **Algorithms**: Logistic Regression, Decision Trees, Neural Networks
-- **Datasets**: Lending Club Data, Credit Card Default Data
+| Method | Violations | Rate (target 5%) | Kupiec p | Independence p |
+|---|---|---|---|---|
+| Historical | 212 | 5.0% | 0.99 | 0.014 |
+| Parametric | 200 | 4.7% | 0.40 | 0.002 |
+| EWMA (RiskMetrics) | 226 | 5.3% | 0.32 | 0.565 |
+| Monte Carlo | 206 | 4.9% | 0.68 | 0.001 |
 
-### Merton Models
-- **Description**: Apply Merton's structural model to estimate the default probability of firms.
-- **Algorithms**: Merton's Model, KMV Model
-- **Datasets**: Company Financial Statements, Market Data
+All four methods get the *number* of bad days right. Only EWMA avoids *clustering* them: the others adapt too slowly when volatility jumps, so their losses arrive back to back.
 
-### Value at Risk (VaR)
-- **Description**: Calculate the potential loss in value of a portfolio using VaR methodologies.
-- **Algorithms**: Historical Simulation, Monte Carlo Simulation, Parametric VaR
-- **Datasets**: Stock Price Data, Portfolio Data
+### Merton default risk
 
-### Credit Card Fraud Detection
-- **Description**: Detect fraudulent credit card transactions using anomaly detection techniques.
-- **Algorithms**: Isolation Forest, Autoencoders, Ensemble Methods
-- **Datasets**: Credit Card Transactions Data
+| Firm | As of | Asset volatility | Debt / assets | Distance to default | Default probability |
+|---|---|---|---|---|---|
+| Infosys | 2021-11-10 | 21.2% | 0.03 | 17.12 | 0.00% |
+| BPCL | 2021-11-10 | 16.0% | 0.46 | 4.99 | 0.00% |
+| Tata Motors | 2021-07-15 | 37.7% | 0.24 | 3.69 | 0.01% |
+| Yes Bank | 2021-11-10 | 2.8% | 0.97 | 2.29 | 1.09% |
 
-## Installation
-Clone the repository and install the required dependencies:
+Probabilities are one-year and risk-neutral, so they rank firms rather than forecast default rates. Merton also suits banks poorly, because deposits are not ordinary debt.
+
+### Card fraud
+
+Trained on the first 60% of transactions, threshold chosen on the next 20%, tested on the last 20% (56,746 transactions, 74 frauds).
+
+| Model | PR-AUC | Precision | Recall |
+|---|---|---|---|
+| Logistic regression | 0.696 | 0.74 | 0.68 |
+| XGBoost | 0.798 | 0.95 | 0.72 |
+
+With only 74 test frauds, each one moves recall by 1.4 points.
+
+## Run it
 
 ```sh
-git clone https://github.com/your-username/financial-models.git
-cd financial-models
 pip install -r requirements.txt
+pytest
+export PYTHONPATH=.
+python scripts/run_merton.py
+python scripts/run_var.py                 # downloads NIFTY 50 prices
+python scripts/run_fraud.py               # needs data/creditcard.csv
+```
+
+Download `creditcard.csv` from the [ULB credit card fraud dataset](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) and place it in `data/`.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `finmodels/merton.py` | Joint solve for asset value and volatility |
+| `finmodels/var.py` | Four VaR methods, Kupiec and Christoffersen tests |
+| `finmodels/fraud.py` | Time-ordered split and threshold selection |
+| `Performance optimisation.ipynb` | Separate teaching notebook on Python performance |
+
+## Limitations
+
+- Balance-sheet inputs in `data/merton_inputs.csv` were entered by hand in 2021 and have not been re-checked against filings.
+- Asset volatility comes from one year of equity returns, so it lags sudden changes.
+- Monte Carlo VaR assumes normal returns and therefore tracks the parametric method.
+
+## Related
+
+[explainable-ai-credit-risk](https://github.com/sujitdhanuka/explainable-ai-credit-risk) · [portfolio-optimisation](https://github.com/sujitdhanuka/portfolio-optimisation)
+
+For education and research. Not investment advice.

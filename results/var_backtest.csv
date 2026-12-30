@@ -1,0 +1,5 @@
+method,days,violations,rate,kupiec_p,independence_p
+historical,4235,212,0.0501,0.9859,0.0137
+parametric,4235,200,0.0472,0.4032,0.0015
+ewma,4235,226,0.0534,0.3201,0.5647
+monte_carlo,4235,206,0.0486,0.6839,0.0005
